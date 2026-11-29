@@ -37,9 +37,6 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 # Prisma schema (kept for reference)
 COPY --from=builder /app/prisma ./prisma
 
-# Generated Prisma client (standalone may not trace custom output path)
-COPY --from=builder --chown=nextjs:nodejs /app/src/generated/prisma ./src/generated/prisma
-
 # Writable directories for branding uploads
 RUN mkdir -p /app/public/branding && chown -R nextjs:nodejs /app/public/branding
 

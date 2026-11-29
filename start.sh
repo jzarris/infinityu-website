@@ -4,12 +4,14 @@ set -e
 # Uses CREATE TABLE IF NOT EXISTS and ALTER TABLE ADD COLUMN IF NOT EXISTS
 # so every statement is safe to re-run on every deploy.
 node -e "
-const { PrismaClient } = require('./src/generated/prisma');
-const prisma = new PrismaClient();
+const { Client } = require('pg');
+const client = new Client({ connectionString: process.env.DATABASE_URL });
 
 async function migrate() {
+  await client.connect();
+
   // ── Setting (original) ──────────────────────────────────────────────────
-  await prisma.\$executeRawUnsafe(\`
+  await client.query(\`
     CREATE TABLE IF NOT EXISTS \"Setting\" (
       \"key\"       TEXT         PRIMARY KEY,
       \"value\"     TEXT         NOT NULL,
@@ -18,7 +20,7 @@ async function migrate() {
   \`);
 
   // ── AuditLog ────────────────────────────────────────────────────────────
-  await prisma.\$executeRawUnsafe(\`
+  await client.query(\`
     CREATE TABLE IF NOT EXISTS \"AuditLog\" (
       \"id\"        TEXT         PRIMARY KEY,
       \"timestamp\" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -36,13 +38,13 @@ async function migrate() {
       \"expiresAt\" TIMESTAMP(3) NOT NULL
     )
   \`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"AuditLog_timestamp_idx\" ON \"AuditLog\"(\"timestamp\")\`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"AuditLog_action_idx\"    ON \"AuditLog\"(\"action\")\`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"AuditLog_actor_idx\"     ON \"AuditLog\"(\"actor\")\`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"AuditLog_expiresAt_idx\" ON \"AuditLog\"(\"expiresAt\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"AuditLog_timestamp_idx\" ON \"AuditLog\"(\"timestamp\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"AuditLog_action_idx\"    ON \"AuditLog\"(\"action\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"AuditLog_actor_idx\"     ON \"AuditLog\"(\"actor\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"AuditLog_expiresAt_idx\" ON \"AuditLog\"(\"expiresAt\")\`);
 
   // ── SmsConsent ──────────────────────────────────────────────────────────
-  await prisma.\$executeRawUnsafe(\`
+  await client.query(\`
     CREATE TABLE IF NOT EXISTS \"SmsConsent\" (
       \"id\"          TEXT         PRIMARY KEY,
       \"email\"       TEXT         NOT NULL,
@@ -59,21 +61,21 @@ async function migrate() {
       \"updatedAt\"   TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
   \`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"SmsConsent_email_idx\"     ON \"SmsConsent\"(\"email\")\`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"SmsConsent_createdAt_idx\" ON \"SmsConsent\"(\"createdAt\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"SmsConsent_email_idx\"     ON \"SmsConsent\"(\"email\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"SmsConsent_createdAt_idx\" ON \"SmsConsent\"(\"createdAt\")\`);
 
   // ── User — new columns added with intake-simulator ──────────────────────
-  await prisma.\$executeRawUnsafe(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"phone\"         TEXT\`);
-  await prisma.\$executeRawUnsafe(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"phoneVerified\" BOOLEAN NOT NULL DEFAULT false\`);
-  await prisma.\$executeRawUnsafe(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"dateOfBirth\"   TEXT\`);
-  await prisma.\$executeRawUnsafe(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"isPatient\"     BOOLEAN NOT NULL DEFAULT false\`);
-  await prisma.\$executeRawUnsafe(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"totpSecret\"    TEXT\`);
-  await prisma.\$executeRawUnsafe(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"totpEnabled\"   BOOLEAN NOT NULL DEFAULT false\`);
-  await prisma.\$executeRawUnsafe(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"isActive\"      BOOLEAN NOT NULL DEFAULT true\`);
-  await prisma.\$executeRawUnsafe(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"password\"      TEXT\`);
+  await client.query(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"phone\"         TEXT\`);
+  await client.query(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"phoneVerified\" BOOLEAN NOT NULL DEFAULT false\`);
+  await client.query(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"dateOfBirth\"   TEXT\`);
+  await client.query(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"isPatient\"     BOOLEAN NOT NULL DEFAULT false\`);
+  await client.query(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"totpSecret\"    TEXT\`);
+  await client.query(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"totpEnabled\"   BOOLEAN NOT NULL DEFAULT false\`);
+  await client.query(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"isActive\"      BOOLEAN NOT NULL DEFAULT true\`);
+  await client.query(\`ALTER TABLE \"User\" ADD COLUMN IF NOT EXISTS \"password\"      TEXT\`);
 
   // ── RateLimitBucket ─────────────────────────────────────────────────────
-  await prisma.\$executeRawUnsafe(\`
+  await client.query(\`
     CREATE TABLE IF NOT EXISTS \"RateLimitBucket\" (
       \"key\"         TEXT         PRIMARY KEY,
       \"count\"       INTEGER      NOT NULL DEFAULT 0,
@@ -82,10 +84,10 @@ async function migrate() {
       \"updatedAt\"   TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
   \`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"RateLimitBucket_windowStart_idx\" ON \"RateLimitBucket\"(\"windowStart\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"RateLimitBucket_windowStart_idx\" ON \"RateLimitBucket\"(\"windowStart\")\`);
 
   // ── QuestionnaireSubmission ─────────────────────────────────────────────
-  await prisma.\$executeRawUnsafe(\`
+  await client.query(\`
     CREATE TABLE IF NOT EXISTS \"QuestionnaireSubmission\" (
       \"id\"                 TEXT         PRIMARY KEY,
       \"userId\"             TEXT,
@@ -109,19 +111,17 @@ async function migrate() {
       \"submittedAt\"        TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
   \`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"QuestionnaireSubmission_userId_idx\"      ON \"QuestionnaireSubmission\"(\"userId\")\`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"QuestionnaireSubmission_email_idx\"       ON \"QuestionnaireSubmission\"(\"email\")\`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"QuestionnaireSubmission_submittedAt_idx\" ON \"QuestionnaireSubmission\"(\"submittedAt\")\`);
-  // Column added after initial table creation — safe no-op if already present
-  await prisma.\$executeRawUnsafe(\`ALTER TABLE \"QuestionnaireSubmission\" ADD COLUMN IF NOT EXISTS \"acknowledgments\" TEXT\`);
-  // AestheticIQ CRM sync status — added with the intake→CRM sync fix
-  await prisma.\$executeRawUnsafe(\`ALTER TABLE \"QuestionnaireSubmission\" ADD COLUMN IF NOT EXISTS \"crmSyncedAt\"        TIMESTAMP(3)\`);
-  await prisma.\$executeRawUnsafe(\`ALTER TABLE \"QuestionnaireSubmission\" ADD COLUMN IF NOT EXISTS \"crmSyncError\"       TEXT\`);
-  await prisma.\$executeRawUnsafe(\`ALTER TABLE \"QuestionnaireSubmission\" ADD COLUMN IF NOT EXISTS \"crmSyncAttemptedAt\" TIMESTAMP(3)\`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"QuestionnaireSubmission_crmSyncedAt_idx\" ON \"QuestionnaireSubmission\"(\"crmSyncedAt\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"QuestionnaireSubmission_userId_idx\"      ON \"QuestionnaireSubmission\"(\"userId\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"QuestionnaireSubmission_email_idx\"       ON \"QuestionnaireSubmission\"(\"email\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"QuestionnaireSubmission_submittedAt_idx\" ON \"QuestionnaireSubmission\"(\"submittedAt\")\`);
+  await client.query(\`ALTER TABLE \"QuestionnaireSubmission\" ADD COLUMN IF NOT EXISTS \"acknowledgments\" TEXT\`);
+  await client.query(\`ALTER TABLE \"QuestionnaireSubmission\" ADD COLUMN IF NOT EXISTS \"crmSyncedAt\"        TIMESTAMP(3)\`);
+  await client.query(\`ALTER TABLE \"QuestionnaireSubmission\" ADD COLUMN IF NOT EXISTS \"crmSyncError\"       TEXT\`);
+  await client.query(\`ALTER TABLE \"QuestionnaireSubmission\" ADD COLUMN IF NOT EXISTS \"crmSyncAttemptedAt\" TIMESTAMP(3)\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"QuestionnaireSubmission_crmSyncedAt_idx\" ON \"QuestionnaireSubmission\"(\"crmSyncedAt\")\`);
 
   // ── PhotoConsent ────────────────────────────────────────────────────────
-  await prisma.\$executeRawUnsafe(\`
+  await client.query(\`
     CREATE TABLE IF NOT EXISTS \"PhotoConsent\" (
       \"id\"          TEXT         PRIMARY KEY,
       \"userId\"      TEXT         NOT NULL,
@@ -134,10 +134,10 @@ async function migrate() {
       \"withdrawnAt\" TIMESTAMP(3)
     )
   \`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"PhotoConsent_userId_idx\" ON \"PhotoConsent\"(\"userId\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"PhotoConsent_userId_idx\" ON \"PhotoConsent\"(\"userId\")\`);
 
   // ── BodyPhoto ───────────────────────────────────────────────────────────
-  await prisma.\$executeRawUnsafe(\`
+  await client.query(\`
     CREATE TABLE IF NOT EXISTS \"BodyPhoto\" (
       \"id\"             TEXT         PRIMARY KEY,
       \"userId\"         TEXT         NOT NULL,
@@ -154,11 +154,11 @@ async function migrate() {
       \"refusalReasons\" TEXT
     )
   \`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"BodyPhoto_userId_idx\"      ON \"BodyPhoto\"(\"userId\")\`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"BodyPhoto_retentionAt_idx\" ON \"BodyPhoto\"(\"retentionAt\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"BodyPhoto_userId_idx\"      ON \"BodyPhoto\"(\"userId\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"BodyPhoto_retentionAt_idx\" ON \"BodyPhoto\"(\"retentionAt\")\`);
 
   // ── Simulation ──────────────────────────────────────────────────────────
-  await prisma.\$executeRawUnsafe(\`
+  await client.query(\`
     CREATE TABLE IF NOT EXISTS \"Simulation\" (
       \"id\"                    TEXT             PRIMARY KEY,
       \"photoId\"               TEXT             NOT NULL,
@@ -185,13 +185,13 @@ async function migrate() {
       \"deletedAt\"             TIMESTAMP(3)
     )
   \`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"Simulation_userId_idx\"    ON \"Simulation\"(\"userId\")\`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"Simulation_photoId_idx\"   ON \"Simulation\"(\"photoId\")\`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"Simulation_status_idx\"    ON \"Simulation\"(\"status\")\`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"Simulation_createdAt_idx\" ON \"Simulation\"(\"createdAt\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"Simulation_userId_idx\"    ON \"Simulation\"(\"userId\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"Simulation_photoId_idx\"   ON \"Simulation\"(\"photoId\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"Simulation_status_idx\"    ON \"Simulation\"(\"status\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"Simulation_createdAt_idx\" ON \"Simulation\"(\"createdAt\")\`);
 
   // ── TrustedBrowser ──────────────────────────────────────────────────────
-  await prisma.\$executeRawUnsafe(\`
+  await client.query(\`
     CREATE TABLE IF NOT EXISTS \"TrustedBrowser\" (
       \"id\"        TEXT         PRIMARY KEY,
       \"userId\"    TEXT         NOT NULL,
@@ -203,12 +203,12 @@ async function migrate() {
       \"createdAt\" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
   \`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"TrustedBrowser_userId_idx\"    ON \"TrustedBrowser\"(\"userId\")\`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"TrustedBrowser_tokenHash_idx\" ON \"TrustedBrowser\"(\"tokenHash\")\`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"TrustedBrowser_expiresAt_idx\" ON \"TrustedBrowser\"(\"expiresAt\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"TrustedBrowser_userId_idx\"    ON \"TrustedBrowser\"(\"userId\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"TrustedBrowser_tokenHash_idx\" ON \"TrustedBrowser\"(\"tokenHash\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"TrustedBrowser_expiresAt_idx\" ON \"TrustedBrowser\"(\"expiresAt\")\`);
 
   // ── Testimonial ─────────────────────────────────────────────────────────
-  await prisma.\$executeRawUnsafe(\`
+  await client.query(\`
     CREATE TABLE IF NOT EXISTS \"Testimonial\" (
       \"id\"        TEXT         PRIMARY KEY,
       \"name\"      TEXT         NOT NULL,
@@ -222,17 +222,17 @@ async function migrate() {
       \"updatedAt\" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
   \`);
-  await prisma.\$executeRawUnsafe(\`CREATE INDEX IF NOT EXISTS \"Testimonial_isActive_sortOrder_idx\" ON \"Testimonial\"(\"isActive\", \"sortOrder\")\`);
+  await client.query(\`CREATE INDEX IF NOT EXISTS \"Testimonial_isActive_sortOrder_idx\" ON \"Testimonial\"(\"isActive\", \"sortOrder\")\`);
 }
 
 migrate()
   .then(() => {
     console.log('Database schema verified');
-    return prisma.\$disconnect();
+    return client.end();
   })
   .catch(e => {
     console.error('Schema migration failed:', e.message);
-    prisma.\$disconnect();
+    client.end();
     process.exit(1);
   });
 "
