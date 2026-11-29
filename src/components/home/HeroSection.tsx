@@ -26,26 +26,26 @@ export function HeroSection() {
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           {/* Copy */}
           <div className="max-w-xl">
-            {/* Black Friday promo button */}
+            {/* Christmas promo button */}
             <style>{`
-              .bf-btn{display:inline-flex;align-items:center;gap:20px;padding:22px 44px;background:#0b0b0b;border:3px solid #ff1f5a;border-radius:999px;color:#ff1f5a;text-decoration:none;font-family:Inter,system-ui,sans-serif;box-shadow:0 0 18px rgba(255,31,90,.55),0 0 42px rgba(255,31,90,.3);transition:transform .15s ease,box-shadow .15s ease;animation:bf-pulse 2.4s ease-in-out infinite;margin-bottom:1.5rem;}
-              .bf-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 26px rgba(255,31,90,.8),0 0 64px rgba(255,31,90,.45);}
-              .bf-icon{font-size:44px;line-height:1}
-              .bf-title{display:block;font-size:34px;font-weight:800;letter-spacing:-.5px;line-height:1.05}
-              .bf-sub{display:block;font-size:16px;font-weight:600;color:#fff;margin-top:6px;letter-spacing:.5px}
-              .bf-arrow{font-size:34px;transition:transform .15s}
-              .bf-btn:hover .bf-arrow{transform:translateX(5px)}
-              @keyframes bf-pulse{0%,100%{box-shadow:0 0 18px rgba(255,31,90,.55),0 0 42px rgba(255,31,90,.3)}50%{box-shadow:0 0 28px rgba(255,31,90,.85),0 0 70px rgba(255,31,90,.45)}}
-              @media(prefers-reduced-motion:reduce){.bf-btn{animation:none}}
-              @media(max-width:600px){.bf-btn{padding:16px 28px;gap:14px}.bf-icon{font-size:32px}.bf-title{font-size:24px}.bf-sub{font-size:13px}.bf-arrow{font-size:24px}}
+              .xmas-btn{display:inline-flex;align-items:center;gap:20px;padding:22px 44px;background:#8b0a1a;border:3px solid #ffd54a;border-radius:999px;color:#ffd54a;text-decoration:none;font-family:Inter,system-ui,sans-serif;box-shadow:0 0 18px rgba(255,213,74,.55),0 0 42px rgba(255,213,74,.3);transition:transform .15s ease,box-shadow .15s ease;animation:xmas-pulse 2.4s ease-in-out infinite;margin-bottom:1.5rem;}
+              .xmas-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 26px rgba(255,213,74,.8),0 0 64px rgba(255,213,74,.45);}
+              .xmas-icon{font-size:44px;line-height:1}
+              .xmas-title{display:block;font-size:34px;font-weight:800;letter-spacing:-.5px;line-height:1.05;color:#ffd54a}
+              .xmas-sub{display:block;font-size:16px;font-weight:700;color:#fff4d6;margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+              .xmas-arrow{font-size:34px;transition:transform .15s;color:#ffd54a}
+              .xmas-btn:hover .xmas-arrow{transform:translateX(5px)}
+              @keyframes xmas-pulse{0%,100%{box-shadow:0 0 18px rgba(255,213,74,.55),0 0 42px rgba(255,213,74,.3)}50%{box-shadow:0 0 28px rgba(255,213,74,.85),0 0 70px rgba(255,213,74,.45)}}
+              @media(prefers-reduced-motion:reduce){.xmas-btn{animation:none}}
+              @media(max-width:600px){.xmas-btn{padding:16px 28px;gap:14px}.xmas-icon{font-size:32px}.xmas-title{font-size:24px}.xmas-sub{font-size:13px}.xmas-arrow{font-size:24px}}
             `}</style>
-            <a className="bf-btn animate-fade-in" href="https://shop.infinity-u.com/" target="_blank" rel="noopener noreferrer">
-              <span className="bf-icon">🛍️</span>
+            <a className="xmas-btn animate-fade-in" href="https://shop.infinity-u.com/" target="_blank" rel="noopener noreferrer" aria-label="12 Days of Xmas Sale – Coming Soon">
+              <span className="xmas-icon" aria-hidden="true">🎁</span>
               <span>
-                <span className="bf-title">Black Friday Deals</span>
-                <span className="bf-sub">UP TO 50% OFF · SHOP NOW</span>
+                <span className="xmas-title">12 Days of Xmas Sale</span>
+                <span className="xmas-sub">Coming Soon</span>
               </span>
-              <span className="bf-arrow">→</span>
+              <span className="xmas-arrow" aria-hidden="true">→</span>
             </a>
             <p
               className="text-sm font-medium uppercase tracking-wider mb-4 animate-fade-in"
