@@ -6,7 +6,7 @@
  * Logging rule: ids, codes, timings only. Never params, records, or bytes.
  */
 
-import type { BodyPhoto, Simulation } from '@/generated/prisma';
+import type { BodyPhoto, Simulation } from '@/generated/prisma/client';
 import { prisma } from '@/lib/prisma';
 import { getPhotoStore, isPhotoStoreConfigured } from './photo-store';
 import { sha256Hex } from './photo-crypto';
