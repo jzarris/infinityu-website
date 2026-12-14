@@ -39,11 +39,11 @@ export function HeroSection() {
               @media(prefers-reduced-motion:reduce){.xmas-btn{animation:none}}
               @media(max-width:600px){.xmas-btn{padding:16px 28px;gap:14px}.xmas-icon{font-size:32px}.xmas-title{font-size:24px}.xmas-sub{font-size:13px}.xmas-arrow{font-size:24px}}
             `}</style>
-            <a className="xmas-btn animate-fade-in" href="https://shop.infinity-u.com/" target="_blank" rel="noopener noreferrer" aria-label="12 Days of Xmas Sale – Coming Soon">
+            <a className="xmas-btn animate-fade-in" href="https://shop.infinity-u.com/" target="_blank" rel="noopener noreferrer" aria-label="12 Days of Xmas Sale – Shop Now">
               <span className="xmas-icon" aria-hidden="true">🎁</span>
               <span>
                 <span className="xmas-title">12 Days of Xmas Sale</span>
-                <span className="xmas-sub">Coming Soon</span>
+                <span className="xmas-sub">Shop Now</span>
               </span>
               <span className="xmas-arrow" aria-hidden="true">→</span>
             </a>
