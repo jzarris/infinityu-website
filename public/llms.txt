@@ -1,0 +1,27 @@
+# InfinityU Med Spa
+
+InfinityU is a premier medical spa in Huntington Beach, California offering
+advanced aesthetic treatments, injectables, body contouring, and medical weight
+loss programs. Services are provided by Dr. Mike Le (Medical Director) and
+Dr. Sepideh "Sisii" Yadollahi (Aesthetic Physician).
+
+Phone: (714) 660-0702
+Address: 428 Main Street Suite 101, Huntington Beach, CA 92648
+Hours: Monday–Friday 10 AM–6 PM, by appointment only
+
+## Key pages
+
+- Homepage: https://www.infinity-u.com/
+- Services overview: https://www.infinity-u.com/services
+- Injectables (Botox, PRP, PRF, Sculptra, Fillers): https://www.infinity-u.com/services/injectables
+- HiFu (High-Intensity Focused Ultrasound): https://www.infinity-u.com/services/hifu
+- Radio Frequency (RF skin tightening): https://www.infinity-u.com/services/radio-frequency
+- Body Contouring: https://www.infinity-u.com/services/body-contouring
+- Hair Restoration: https://www.infinity-u.com/services/hair-restoration
+- Laser Treatments: https://www.infinity-u.com/services/laser
+- Hormone Optimization: https://www.infinity-u.com/services/hormone-wellness
+- Medical Weight Loss: https://www.infinity-u.com/weight-loss
+- Our Doctors: https://www.infinity-u.com/medical-professionals
+- Contact: https://www.infinity-u.com/contact
+- Financing: https://www.infinity-u.com/financing
+- Sitemap: https://www.infinity-u.com/sitemap.xml
