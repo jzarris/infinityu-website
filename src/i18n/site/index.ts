@@ -17,7 +17,10 @@ interface StepBodyEntry { title: Str; body: Str }
 export interface SiteDict {
   nav: StrRecord;
   navChildren: StrRecord;
-  hero: { tagline: Str; body: Str; bookCta: Str; servicesCta: Str; dealsCta: Str };
+  hero: {
+    tagline: Str; body: Str; bookCta: Str; servicesCta: Str; dealsCta: Str;
+    headlines: Record<string, { lead: Str; accent: Str }>;
+  };
   header: { bookNow: Str; assistant: Str };
   hairRestoration: {
     whyUs: Str; whyUsHeading: Str; whyUsBody: Str;

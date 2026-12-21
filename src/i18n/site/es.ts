@@ -16,6 +16,13 @@ export const es = {
     bookCta: 'Reservar Consulta',
     servicesCta: 'Ver Todos los Servicios',
     dealsCta: 'Ver Ofertas Actuales',
+    headlines: {
+      pieces:    { lead: 'Cada parte de ti,',            accent: 'en su lugar correcto.' },
+      reveal:    { lead: 'Revela la versión de ti',       accent: 'que has estado esperando.' },
+      focus:     { lead: 'Belleza,',                      accent: 'traída al enfoque.' },
+      refine:    { lead: 'Refina. Restaura.',             accent: 'Revela.' },
+      slide:     { lead: 'Deslízate hacia',               accent: 'tu mejor versión.' },
+    },
   },
   header: { bookNow: 'Reservar Ahora', assistant: 'Asistente 24/7' },
   navChildren: {

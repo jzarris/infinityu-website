@@ -16,6 +16,13 @@ export const th = {
     bookCta: 'นัดหมายปรึกษา',
     servicesCta: 'ดูบริการทั้งหมด',
     dealsCta: 'ดูโปรโมชั่นล่าสุด',
+    headlines: {
+      pieces:    { lead: 'ทุกส่วนของคุณ,',              accent: 'อยู่ในที่ที่เหมาะสม' },
+      reveal:    { lead: 'เปิดเผยตัวตนของคุณ',          accent: 'ที่คุณรอคอยมานาน' },
+      focus:     { lead: 'ความงาม,',                    accent: 'ที่ชัดเจนยิ่งขึ้น' },
+      refine:    { lead: 'ปรับแต่ง. ฟื้นฟู.',           accent: 'เปิดเผย.' },
+      slide:     { lead: 'ก้าวสู่',                     accent: 'ตัวตนที่ดีที่สุดของคุณ' },
+    },
   },
   header: { bookNow: 'จองเลย', assistant: 'ผู้ช่วย 24/7' },
   navChildren: {

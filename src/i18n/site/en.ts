@@ -16,6 +16,13 @@ export const en = {
     bookCta: 'Book a Consultation',
     servicesCta: 'Explore Services',
     dealsCta: 'See our latest deals',
+    headlines: {
+      pieces:    { lead: 'Every piece of you,',         accent: 'in its right place.' },
+      reveal:    { lead: 'Reveal the version of you',   accent: "you've been waiting for." },
+      focus:     { lead: 'Beauty,',                     accent: 'brought into focus.' },
+      refine:    { lead: 'Refine. Restore.',             accent: 'Reveal.' },
+      slide:     { lead: 'Slide into',                  accent: 'your best self.' },
+    },
   },
   header: { bookNow: 'Book Now', assistant: '24/7 Assistant' },
   navChildren: {
