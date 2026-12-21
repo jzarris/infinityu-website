@@ -79,7 +79,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                           onClick={onClose}
                           className="block py-2 text-text-muted hover:text-accent transition-colors"
                         >
-                          {child.label}
+                          {t.navChildren[child.label as keyof typeof t.navChildren] ?? child.label}
                         </Link>
                       ))}
                     </div>

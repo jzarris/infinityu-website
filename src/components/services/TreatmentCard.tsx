@@ -39,7 +39,7 @@ export function TreatmentCard({ treatment }: TreatmentCardProps) {
           </Badge>
           <Badge variant="outline">
             <ArrowDownCircle className="h-3.5 w-3.5 mr-1" />
-            {treatment.downtime} {ui.downtime.toLowerCase()}
+            {treatment.downtime}
           </Badge>
         </div>
       </div>

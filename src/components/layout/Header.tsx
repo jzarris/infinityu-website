@@ -87,7 +87,7 @@ export function Header() {
                               href={child.href}
                               className="block px-4 py-2.5 text-sm text-primary hover:bg-surface hover:text-accent transition-colors"
                             >
-                              {child.label}
+                              {t.navChildren[child.label as keyof typeof t.navChildren] ?? child.label}
                             </Link>
                           ))}
                         </div>

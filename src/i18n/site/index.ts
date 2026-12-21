@@ -16,8 +16,22 @@ interface StepBodyEntry { title: Str; body: Str }
 
 export interface SiteDict {
   nav: StrRecord;
+  navChildren: StrRecord;
   hero: { tagline: Str; body: Str; bookCta: Str; servicesCta: Str; dealsCta: Str };
   header: { bookNow: Str; assistant: Str };
+  hairRestoration: {
+    whyUs: Str; whyUsHeading: Str; whyUsBody: Str;
+    statProven: Str; statNonSurgical: Str; statResults: Str; statPermanent: Str;
+    notSureHeading: Str; notSureBody: Str;
+    bookFree: Str; callUs: Str; treatmentDetails: Str;
+    beforeAfter: Str; seeResults: Str; seeResultsBody: Str; viewGallery: Str;
+    idealFor: Str;
+    combinationTitle: Str; combinationBody: Str;
+    personalizedTitle: Str; personalizedBody: Str;
+    supervisedTitle: Str; supervisedBody: Str;
+    highlights: Record<string, { badge: Str; tagline: Str; headline: Str; hook: Str; idealFor: Str[]; cta: Str }>;
+    comparison: Record<string, Str>;
+  };
   footer: {
     quickLinks: Str; services: Str; contact: Str; followInstagram: Str;
     allRightsReserved: Str; financing: Str; privacyPolicy: Str; terms: Str; smsPolicy: Str;
