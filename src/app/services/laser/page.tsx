@@ -25,6 +25,7 @@ export default function LaserPage() {
         headline={category.headline}
         description={category.description}
         image={SERVICE_HERO_IMAGES['laser']}
+        slug="laser"
       />
       <Section>
         <div className="space-y-6">

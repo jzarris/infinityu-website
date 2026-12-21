@@ -25,6 +25,7 @@ export default function InjectablesPage() {
         headline={category.headline}
         description={category.description}
         image={SERVICE_HERO_IMAGES.injectables}
+        slug="injectables"
       />
       <Section>
         <div className="space-y-6">

@@ -25,6 +25,7 @@ export default function RadioFrequencyPage() {
         headline={category.headline}
         description={category.description}
         image={SERVICE_HERO_IMAGES['radio-frequency']}
+        slug="radio-frequency"
       />
       <Section>
         <div className="space-y-6">

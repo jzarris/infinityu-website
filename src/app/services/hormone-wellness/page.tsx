@@ -47,6 +47,7 @@ export default function HormoneWellnessPage() {
         headline={category.headline}
         description={category.description}
         image={SERVICE_HERO_IMAGES['hormone-wellness']}
+        slug="hormone-wellness"
       />
 
       {/* Purepell Certified Provider */}

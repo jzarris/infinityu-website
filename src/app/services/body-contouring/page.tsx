@@ -25,6 +25,7 @@ export default function BodyContouringPage() {
         headline={category.headline}
         description={category.description}
         image={SERVICE_HERO_IMAGES['body-contouring']}
+        slug="body-contouring"
       />
       <Section>
         <div className="space-y-6">

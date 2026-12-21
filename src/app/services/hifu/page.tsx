@@ -25,6 +25,7 @@ export default function HifuPage() {
         headline={category.headline}
         description={category.description}
         image={SERVICE_HERO_IMAGES.hifu}
+        slug="hifu"
       />
       <Section>
         <div className="space-y-6">
