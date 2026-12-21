@@ -89,6 +89,13 @@ export interface SiteDict {
     steps: Record<string, StepEntry>;
   };
 
+  prpPage: StrRecord;
+  exosomePage: StrRecord;
+  transplantPage: StrRecord;
+  hairResultsPage: StrRecord;
+  hairLossGuide: StrRecord;
+  partner: StrRecord;
+
   financing: {
     label: Str; heading: Str; description: Str; checkOptions: Str;
     howItWorks: Str; popularTreatments: Str; popularDesc: Str;
