@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import { Section } from '@/components/ui/Section';
 import { Card } from '@/components/ui/Card';
@@ -5,19 +7,18 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { doctors } from '@/data/doctors';
 import { User } from 'lucide-react';
+import { useSiteLanguage } from '@/i18n/site';
 
 export function DoctorsPreview() {
+  const { t } = useSiteLanguage();
+  const s = t.doctorsSection;
+
   return (
     <Section>
       <div className="text-center mb-12">
-        <p className="text-accent font-medium tracking-wider uppercase text-sm mb-3">Our Team</p>
-        <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
-          Meet Our Doctor
-        </h2>
-        <p className="text-text-muted max-w-2xl mx-auto">
-          Board-certified physician dedicated to helping you achieve your aesthetic goals
-          with expertise, compassion, and personalized care.
-        </p>
+        <p className="text-accent font-medium tracking-wider uppercase text-sm mb-3">{s.label}</p>
+        <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">{s.heading}</h2>
+        <p className="text-text-muted max-w-2xl mx-auto">{s.description}</p>
       </div>
 
       <div className="max-w-sm mx-auto">
@@ -44,9 +45,11 @@ export function DoctorsPreview() {
                 <Badge key={cred} variant="accent">{cred}</Badge>
               ))}
             </div>
-            <p className="text-text-muted text-sm line-clamp-3 mb-6">{doctor.bio}</p>
+            <p className="text-text-muted text-sm line-clamp-3 mb-6">
+              {t.doctorBio[doctor.slug] ?? doctor.bio}
+            </p>
             <Button href="/medical-professionals" variant="outline" size="sm">
-              View Full Profile
+              {s.viewProfile}
             </Button>
           </Card>
         ))}

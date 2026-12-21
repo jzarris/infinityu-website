@@ -57,7 +57,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
             {NAV_LINKS.map((link) => (
               <div
                 key={link.label}
@@ -73,7 +73,7 @@ export function Header() {
                   <>
                     <Link
                       href={link.href}
-                      className="flex items-center gap-1 text-sm font-medium text-primary hover:text-accent transition-colors py-2"
+                      className="flex items-center gap-1 text-sm font-medium text-primary hover:text-accent transition-colors py-2 whitespace-nowrap"
                     >
                       {t.nav[link.label as keyof typeof t.nav] ?? link.label}
                       <ChevronDown className="h-3.5 w-3.5" />
@@ -99,14 +99,14 @@ export function Header() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-medium text-primary hover:text-accent transition-colors py-2"
+                    className="text-sm font-medium text-primary hover:text-accent transition-colors py-2 whitespace-nowrap"
                   >
                     {t.nav[link.label as keyof typeof t.nav] ?? link.label}
                   </a>
                 ) : (
                   <Link
                     href={link.href}
-                    className="text-sm font-medium text-primary hover:text-accent transition-colors py-2"
+                    className="text-sm font-medium text-primary hover:text-accent transition-colors py-2 whitespace-nowrap"
                   >
                     {t.nav[link.label as keyof typeof t.nav] ?? link.label}
                   </Link>

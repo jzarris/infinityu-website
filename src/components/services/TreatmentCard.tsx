@@ -9,6 +9,7 @@ import { Accordion } from '@/components/ui/Accordion';
 import { BUSINESS } from '@/lib/constants';
 import { Clock, ArrowDownCircle, ChevronDown, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useSiteLanguage } from '@/i18n/site';
 
 interface TreatmentCardProps {
   treatment: Treatment;
@@ -16,6 +17,13 @@ interface TreatmentCardProps {
 
 export function TreatmentCard({ treatment }: TreatmentCardProps) {
   const [expanded, setExpanded] = useState(false);
+  const { t } = useSiteLanguage();
+  const ui = t.serviceUI;
+
+  const translatedFaqs = treatment.faqs.map((faq) => {
+    const entry = t.faqs[faq.question];
+    return { question: entry?.q ?? faq.question, answer: entry?.a ?? faq.answer };
+  });
 
   return (
     <Card className="overflow-hidden">
@@ -31,7 +39,7 @@ export function TreatmentCard({ treatment }: TreatmentCardProps) {
           </Badge>
           <Badge variant="outline">
             <ArrowDownCircle className="h-3.5 w-3.5 mr-1" />
-            {treatment.downtime} downtime
+            {treatment.downtime} {ui.downtime.toLowerCase()}
           </Badge>
         </div>
       </div>
@@ -40,7 +48,7 @@ export function TreatmentCard({ treatment }: TreatmentCardProps) {
         onClick={() => setExpanded(!expanded)}
         className="flex items-center gap-1 text-accent text-sm font-medium mb-4"
       >
-        {expanded ? 'Hide details' : 'View details'}
+        {expanded ? ui.hideDetails : ui.showDetails}
         <ChevronDown className={cn('h-4 w-4 transition-transform', expanded && 'rotate-180')} />
       </button>
 
@@ -50,7 +58,7 @@ export function TreatmentCard({ treatment }: TreatmentCardProps) {
 
           {treatment.targetAreas && treatment.targetAreas.length > 0 && (
             <div>
-              <h4 className="font-semibold text-sm mb-2">Target Areas</h4>
+              <h4 className="font-semibold text-sm mb-2">{ui.targetAreas}</h4>
               <div className="flex flex-wrap gap-2">
                 {treatment.targetAreas.map((area) => (
                   <Badge key={area} variant="accent">{area}</Badge>
@@ -61,7 +69,7 @@ export function TreatmentCard({ treatment }: TreatmentCardProps) {
 
           <div className={cn('grid gap-6', treatment.videoUrl ? 'grid-cols-1 lg:grid-cols-3' : 'grid-cols-1 md:grid-cols-2')}>
             <div>
-              <h4 className="font-semibold text-sm mb-3">Benefits</h4>
+              <h4 className="font-semibold text-sm mb-3">{ui.benefits}</h4>
               <ul className="space-y-2">
                 {treatment.benefits.map((benefit) => (
                   <li key={benefit} className="flex items-start gap-2 text-sm text-text-muted">
@@ -72,7 +80,7 @@ export function TreatmentCard({ treatment }: TreatmentCardProps) {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-sm mb-3">What to Expect</h4>
+              <h4 className="font-semibold text-sm mb-3">{ui.whatToExpect}</h4>
               <ol className="space-y-2">
                 {treatment.whatToExpect.map((step, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm text-text-muted">
@@ -98,16 +106,16 @@ export function TreatmentCard({ treatment }: TreatmentCardProps) {
             )}
           </div>
 
-          {treatment.faqs.length > 0 && (
+          {translatedFaqs.length > 0 && (
             <div>
               <h4 className="font-semibold text-sm mb-2">Frequently Asked Questions</h4>
-              <Accordion items={treatment.faqs} />
+              <Accordion items={translatedFaqs} />
             </div>
           )}
 
           {BUSINESS.bookingUrl && (
             <Button href={BUSINESS.bookingUrl} variant="accent" size="sm">
-              Book {treatment.name}
+              {ui.bookNow}
             </Button>
           )}
         </div>

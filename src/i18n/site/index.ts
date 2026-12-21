@@ -7,13 +7,77 @@ import { es } from './es';
 
 export type LanguageCode = 'en' | 'th' | 'es';
 
+type Str = string;
+type StrRecord = Record<string, Str>;
+
+interface FaqEntry { q: Str; a: Str }
+interface StepEntry { title: Str; description: Str }
+interface StepBodyEntry { title: Str; body: Str }
+
 export interface SiteDict {
-  nav: Record<string, string>;
-  hero: { tagline: string; body: string; bookCta: string; servicesCta: string; dealsCta: string };
-  header: { bookNow: string; assistant: string };
+  nav: StrRecord;
+  hero: { tagline: Str; body: Str; bookCta: Str; servicesCta: Str; dealsCta: Str };
+  header: { bookNow: Str; assistant: Str };
   footer: {
-    quickLinks: string; services: string; contact: string; followInstagram: string;
-    allRightsReserved: string; financing: string; privacyPolicy: string; terms: string; smsPolicy: string;
+    quickLinks: Str; services: Str; contact: Str; followInstagram: Str;
+    allRightsReserved: Str; financing: Str; privacyPolicy: Str; terms: Str; smsPolicy: Str;
+  };
+
+  servicesSection: { label: Str; heading: Str; description: Str; learnMore: Str };
+  serviceCards: Record<string, { name: Str; description: Str }>;
+  doctorsSection: { label: Str; heading: Str; description: Str; viewProfile: Str };
+  whyUs: {
+    label: Str; heading: Str; description: Str;
+    reasons: Record<string, { title: Str; description: Str }>;
+  };
+  newsletter: { heading: Str; description: Str; placeholder: Str; submit: Str; success: Str; error: Str };
+  cta: { heading: Str; description: Str; bookBtn: Str; contactBtn: Str };
+
+  doctorsPage: { label: Str; heading: Str; description: Str; specializations: Str };
+  doctorBio: Record<string, Str>;
+
+  servicesPage: {
+    label: Str; heading: Str; description: Str;
+    weightLossHeading: Str; weightLossDesc: Str; weightLossBtn: Str;
+  };
+
+  serviceCategories: Record<string, { name: Str; headline: Str; description: Str }>;
+
+  serviceUI: {
+    duration: Str; downtime: Str; benefits: Str; whatToExpect: Str; targetAreas: Str;
+    bookNow: Str; askQuestion: Str; interestedIn: Str; ctaDesc: Str;
+    financingNote: Str; financingLink: Str; showDetails: Str; hideDetails: Str;
+  };
+
+  faqs: Record<string, FaqEntry>;
+
+  contact: {
+    label: Str; heading: Str; description: Str; sendMessage: Str; visitUs: Str;
+    form: {
+      name: Str; namePlaceholder: Str; email: Str; emailPlaceholder: Str;
+      phone: Str; phonePlaceholder: Str; service: Str;
+      message: Str; messagePlaceholder: Str; submit: Str; sending: Str;
+      smsTitle: Str; smsTransactional: Str; smsMarketing: Str;
+    };
+    success: { heading: Str; body: Str };
+    error: Str;
+    info: { address: Str; phone: Str; email: Str; hours: Str; byAppt: Str };
+  };
+  serviceOptions: StrRecord;
+
+  weightLoss: {
+    label: Str; heading: Str; subheadline: Str; description: Str;
+    ourApproach: Str; startJourney: Str; howItWorks: Str;
+    methodology: Record<string, { title: Str; description: Str }>;
+    steps: Record<string, StepEntry>;
+  };
+
+  financing: {
+    label: Str; heading: Str; description: Str; checkOptions: Str;
+    howItWorks: Str; popularTreatments: Str; popularDesc: Str;
+    commonQuestions: Str; ctaHeading: Str; ctaDesc: Str; disclaimer: Str;
+    steps: Record<string, StepBodyEntry>;
+    faq: Record<string, FaqEntry>;
   };
 }
 
