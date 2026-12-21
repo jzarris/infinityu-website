@@ -1,0 +1,35 @@
+export const en = {
+  nav: {
+    Home: 'Home',
+    Services: 'Services',
+    'Hair Restoration': 'Hair Restoration',
+    'Weight Loss': 'Weight Loss',
+    'Our Doctor': 'Our Doctor',
+    Financing: 'Financing',
+    Shop: 'Shop',
+    Contact: 'Contact',
+    'Partner With Us': 'Partner With Us',
+  },
+  hero: {
+    tagline: 'Huntington Beach Premier Med Spa',
+    body: 'Advanced aesthetic treatments and personalized care — from injectables and HiFu to body contouring and medical weight loss.',
+    bookCta: 'Book a Consultation',
+    servicesCta: 'Explore Services',
+    dealsCta: 'See our latest deals',
+  },
+  header: {
+    bookNow: 'Book Now',
+    assistant: '24/7 Assistant',
+  },
+  footer: {
+    quickLinks: 'Quick Links',
+    services: 'Services',
+    contact: 'Contact',
+    followInstagram: 'Follow us on Instagram',
+    allRightsReserved: 'All rights reserved.',
+    financing: 'Financing',
+    privacyPolicy: 'Privacy Policy',
+    terms: 'Terms & Conditions',
+    smsPolicy: 'SMS Policy',
+  },
+} as const;

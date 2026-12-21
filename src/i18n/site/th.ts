@@ -1,0 +1,35 @@
+export const th = {
+  nav: {
+    Home: 'หน้าหลัก',
+    Services: 'บริการ',
+    'Hair Restoration': 'ฟื้นฟูเส้นผม',
+    'Weight Loss': 'ลดน้ำหนัก',
+    'Our Doctor': 'แพทย์ของเรา',
+    Financing: 'สินเชื่อ',
+    Shop: 'ร้านค้า',
+    Contact: 'ติดต่อ',
+    'Partner With Us': 'ร่วมธุรกิจกับเรา',
+  },
+  hero: {
+    tagline: 'Med Spa ชั้นนำในฮันติงตันบีช',
+    body: 'การรักษาความงามขั้นสูงและการดูแลเฉพาะบุคคล — ตั้งแต่การฉีดยาและ HiFu ไปจนถึงการปรับรูปร่างและลดน้ำหนักทางการแพทย์',
+    bookCta: 'นัดหมายปรึกษา',
+    servicesCta: 'ดูบริการทั้งหมด',
+    dealsCta: 'ดูโปรโมชั่นล่าสุด',
+  },
+  header: {
+    bookNow: 'จองเลย',
+    assistant: 'ผู้ช่วย 24/7',
+  },
+  footer: {
+    quickLinks: 'ลิงก์ด่วน',
+    services: 'บริการ',
+    contact: 'ติดต่อ',
+    followInstagram: 'ติดตามเราบน Instagram',
+    allRightsReserved: 'สงวนลิขสิทธิ์',
+    financing: 'สินเชื่อ',
+    privacyPolicy: 'นโยบายความเป็นส่วนตัว',
+    terms: 'ข้อกำหนดและเงื่อนไข',
+    smsPolicy: 'นโยบาย SMS',
+  },
+} as const;

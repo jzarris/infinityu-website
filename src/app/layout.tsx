@@ -13,6 +13,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { DEFAULT_HEADLINE } from '@/lib/headlines';
 import { FaviconProvider } from '@/components/providers/FaviconProvider';
+import { LanguageProvider } from '@/i18n/site';
 import './globals.css';
 
 const playfair = Playfair_Display({
@@ -96,13 +97,15 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <FaviconProvider />
-        <Header />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
-        {process.env.NEXT_PUBLIC_AESTHETICIQ_WIDGET === 'true' && (
-          <Script src="https://app-staging.aestheticiq.app/api/v1/public/growth/chat/widget.js" data-aiq-chat="infinityu" strategy="afterInteractive" />
-        )}
+        <LanguageProvider>
+          <FaviconProvider />
+          <Header />
+          <main className="min-h-screen">{children}</main>
+          <Footer />
+          {process.env.NEXT_PUBLIC_AESTHETICIQ_WIDGET === 'true' && (
+            <Script src="https://app-staging.aestheticiq.app/api/v1/public/growth/chat/widget.js" data-aiq-chat="infinityu" strategy="afterInteractive" />
+          )}
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -1,0 +1,35 @@
+export const es = {
+  nav: {
+    Home: 'Inicio',
+    Services: 'Servicios',
+    'Hair Restoration': 'Restauración Capilar',
+    'Weight Loss': 'Pérdida de Peso',
+    'Our Doctor': 'Nuestros Médicos',
+    Financing: 'Financiamiento',
+    Shop: 'Tienda',
+    Contact: 'Contacto',
+    'Partner With Us': 'Asóciate con Nosotros',
+  },
+  hero: {
+    tagline: 'Med Spa Premier de Huntington Beach',
+    body: 'Tratamientos estéticos avanzados y atención personalizada — desde inyectables y HiFu hasta contorno corporal y pérdida de peso médica.',
+    bookCta: 'Reservar Consulta',
+    servicesCta: 'Ver Servicios',
+    dealsCta: 'Ver nuestras ofertas',
+  },
+  header: {
+    bookNow: 'Reservar',
+    assistant: 'Asistente 24/7',
+  },
+  footer: {
+    quickLinks: 'Enlaces Rápidos',
+    services: 'Servicios',
+    contact: 'Contacto',
+    followInstagram: 'Síguenos en Instagram',
+    allRightsReserved: 'Todos los derechos reservados.',
+    financing: 'Financiamiento',
+    privacyPolicy: 'Política de Privacidad',
+    terms: 'Términos y Condiciones',
+    smsPolicy: 'Política de SMS',
+  },
+} as const;

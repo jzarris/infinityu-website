@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { X, ChevronDown } from 'lucide-react';
 import { NAV_LINKS, BUSINESS } from '@/lib/constants';
 import { Button } from '@/components/ui/Button';
+import { LanguageToggle } from './LanguageToggle';
+import { useSiteLanguage } from '@/i18n/site';
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -13,6 +15,7 @@ interface MobileNavProps {
 }
 
 export function MobileNav({ isOpen, onClose }: MobileNavProps) {
+  const { t } = useSiteLanguage();
   const [expandedItem, setExpandedItem] = useState<string | null>(null);
   const [showRsvp, setShowRsvp] = useState(false);
 
@@ -60,7 +63,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                     }
                     className="flex w-full items-center justify-between py-3 text-primary font-medium hover:text-accent transition-colors"
                   >
-                    {link.label}
+                    {t.nav[link.label as keyof typeof t.nav] ?? link.label}
                     <ChevronDown
                       className={`h-4 w-4 transition-transform ${
                         expandedItem === link.label ? 'rotate-180' : ''
@@ -90,7 +93,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                   onClick={onClose}
                   className="block py-3 text-primary font-medium hover:text-accent transition-colors"
                 >
-                  {link.label}
+                  {t.nav[link.label as keyof typeof t.nav] ?? link.label}
                 </a>
               ) : (
                 <Link
@@ -98,7 +101,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                   onClick={onClose}
                   className="block py-3 text-primary font-medium hover:text-accent transition-colors"
                 >
-                  {link.label}
+                  {t.nav[link.label as keyof typeof t.nav] ?? link.label}
                 </Link>
               )}
             </div>
@@ -134,10 +137,13 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
         {BUSINESS.bookingUrl && (
           <div className="px-6 pt-4">
             <Button href={BUSINESS.bookingUrl} variant="accent" size="lg" className="w-full">
-              Book Now
+              {t.header.bookNow}
             </Button>
           </div>
         )}
+        <div className="px-6 pt-3">
+          <LanguageToggle />
+        </div>
 
         <div className="px-6 pt-6 flex items-center gap-3">
           {BUSINESS.social.instagram && (

@@ -1,10 +1,14 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Phone, Mail, MapPin, Clock, Instagram } from 'lucide-react';
 import { BUSINESS, NAV_LINKS } from '@/lib/constants';
 import { EmailLink } from '@/components/ui/EmailLink';
+import { useSiteLanguage } from '@/i18n/site';
 
 export function Footer() {
+  const { t } = useSiteLanguage();
   return (
     <footer className="bg-primary text-white">
       <div className="container-custom section-padding">
@@ -31,14 +35,14 @@ export function Footer() {
                 className="inline-flex items-center gap-2 text-white/70 hover:text-accent transition-colors text-sm"
               >
                 <Instagram className="h-5 w-5" />
-                Follow us on Instagram
+                {t.footer.followInstagram}
               </a>
             )}
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-heading text-lg font-semibold mb-4 text-white">Quick Links</h3>
+            <h3 className="font-heading text-lg font-semibold mb-4 text-white">{t.footer.quickLinks}</h3>
             <ul className="space-y-3">
               {NAV_LINKS.map((link) => (
                 <li key={link.label}>
@@ -49,14 +53,14 @@ export function Footer() {
                       rel="noopener noreferrer"
                       className="text-white/70 hover:text-accent transition-colors text-sm"
                     >
-                      {link.label}
+                      {t.nav[link.label as keyof typeof t.nav] ?? link.label}
                     </a>
                   ) : (
                     <Link
                       href={link.href}
                       className="text-white/70 hover:text-accent transition-colors text-sm"
                     >
-                      {link.label}
+                      {t.nav[link.label as keyof typeof t.nav] ?? link.label}
                     </Link>
                   )}
                 </li>
@@ -66,7 +70,7 @@ export function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="font-heading text-lg font-semibold mb-4 text-white">Services</h3>
+            <h3 className="font-heading text-lg font-semibold mb-4 text-white">{t.footer.services}</h3>
             <ul className="space-y-3">
               <li>
                 <Link href="/services/injectables" className="text-white/70 hover:text-accent transition-colors text-sm">
@@ -98,7 +102,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-heading text-lg font-semibold mb-4 text-white">Contact</h3>
+            <h3 className="font-heading text-lg font-semibold mb-4 text-white">{t.footer.contact}</h3>
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-accent shrink-0 mt-0.5" />
@@ -127,15 +131,15 @@ export function Footer() {
 
         {/* Bottom */}
         <div className="border-t border-white/10 mt-12 pt-8 text-center text-sm text-white/50">
-          <p>&copy; {new Date().getFullYear()} {BUSINESS.legalName}. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} {BUSINESS.legalName}. {t.footer.allRightsReserved}</p>
           <div className="mt-3 flex items-center justify-center gap-4">
-            <Link href="/financing" className="hover:text-accent transition-colors">Financing</Link>
+            <Link href="/financing" className="hover:text-accent transition-colors">{t.footer.financing}</Link>
             <span>|</span>
-            <Link href="/privacy" className="hover:text-accent transition-colors">Privacy Policy</Link>
+            <Link href="/privacy" className="hover:text-accent transition-colors">{t.footer.privacyPolicy}</Link>
             <span>|</span>
-            <Link href="/terms" className="hover:text-accent transition-colors">Terms & Conditions</Link>
+            <Link href="/terms" className="hover:text-accent transition-colors">{t.footer.terms}</Link>
             <span>|</span>
-            <Link href="/sms-policy" className="hover:text-accent transition-colors">SMS Policy</Link>
+            <Link href="/sms-policy" className="hover:text-accent transition-colors">{t.footer.smsPolicy}</Link>
           </div>
         </div>
       </div>
