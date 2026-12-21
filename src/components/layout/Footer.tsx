@@ -132,7 +132,7 @@ export function Footer() {
         {/* Bottom */}
         <div className="border-t border-white/10 mt-12 pt-8 text-center text-sm text-white/50">
           <p>&copy; {new Date().getFullYear()} {BUSINESS.legalName}. {t.footer.allRightsReserved}</p>
-          <div className="mt-3 flex items-center justify-center gap-4">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link href="/financing" className="hover:text-accent transition-colors">{t.footer.financing}</Link>
             <span>|</span>
             <Link href="/privacy" className="hover:text-accent transition-colors">{t.footer.privacyPolicy}</Link>

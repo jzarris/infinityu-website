@@ -8,7 +8,7 @@ export const es = {
     Financing: 'Financiamiento',
     Shop: 'Tienda',
     Contact: 'Contacto',
-    'Partner With Us': 'Asóciate con Nosotros',
+    'Partner With Us': 'Asóciate',
   },
   hero: {
     tagline: 'Med Spa Premier en Huntington Beach',

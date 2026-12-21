@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { X, ChevronDown } from 'lucide-react';
 import { NAV_LINKS, BUSINESS } from '@/lib/constants';
 import { Button } from '@/components/ui/Button';
-import { LanguageToggle } from './LanguageToggle';
 import { useSiteLanguage } from '@/i18n/site';
 
 interface MobileNavProps {
@@ -28,14 +27,14 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
       {/* Overlay */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          className="fixed inset-0 bg-black/50 z-40 min-[1440px]:hidden"
           onClick={onClose}
         />
       )}
 
       {/* Drawer */}
       <div
-        className={`fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-background z-50 transform transition-transform duration-300 lg:hidden ${
+        className={`fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-background z-50 transform transition-transform duration-300 min-[1440px]:hidden ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -141,9 +140,6 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
             </Button>
           </div>
         )}
-        <div className="px-6 pt-3">
-          <LanguageToggle />
-        </div>
 
         <div className="px-6 pt-6 flex items-center gap-3">
           {BUSINESS.social.instagram && (
